@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סיכום מאסטר – חשמל (5 יח"ל)</title>
+<style>
+  :root{
+    --paper:#FBFAF6; --ink:#1F2A37; --muted:#5B6775;
+    --blue:#1E5FA8; --blue-tint:#EAF1FA; --line:#DCE1E8; --navy:#15315E;
+    --amber:#B45309; --amber-tint:#FBF3E6; --green:#15803D; --green-tint:#EAF5EE;
+    --teal:#0E8C7F; --teal-tint:#E6F5F2; --red:#C0392B;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; line-height:1.65; font-size:16px;}
+  nav.top{position:sticky; top:0; z-index:50; background:linear-gradient(120deg,#15315E,#1E5FA8);
+    color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:5px 12px; padding:10px 18px; box-shadow:0 2px 8px rgba(0,0,0,.15);}
+  nav.top .brand{font-weight:700; margin-left:auto; font-size:1rem;}
+  nav.top a{color:#dce8f6; text-decoration:none; font-size:.86rem; padding:3px 9px; border-radius:16px; transition:.15s;}
+  nav.top a:hover{background:rgba(255,255,255,.16); color:#fff;}
+  .wrap{max-width:900px; margin:0 auto; padding:28px 22px 90px;}
+  header.doc h1{font-size:1.9rem; margin:0; letter-spacing:-.5px; color:var(--navy);}
+  header.doc .sub{color:var(--muted); font-size:.92rem; margin-top:6px;}
+  section{margin-top:46px; scroll-margin-top:64px;}
+  h2.topic{font-size:1.5rem; margin:0 0 4px; color:var(--navy); display:flex; align-items:center; gap:10px;}
+  h2.topic .n{color:#fff; background:var(--blue); font-size:.95rem; width:30px; height:30px; border-radius:8px;
+    display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;}
+  h3{font-size:1.08rem; margin:26px 0 10px; color:var(--blue);}
+  p{margin:10px 0;}
+  .def{margin:6px 0 4px;} .def b{color:var(--navy);}
+  ul.props{margin:8px 0; padding-right:22px;} ul.props li{margin:7px 0;}
+  .read{font-size:.92rem; color:var(--muted); text-align:center; margin:-4px auto 16px; max-width:640px;}
+  .eq{direction:ltr; text-align:center; font-family:"Cambria","Georgia",serif; font-size:1.45rem; color:var(--navy);
+    margin:16px auto 6px; background:var(--blue-tint); border:1px solid var(--line); border-radius:10px;
+    padding:12px 16px; width:fit-content; min-width:200px; max-width:100%;}
+  .eq.sm{font-size:1.2rem;}
+  .eq i{font-style:italic;}
+  .frac{display:inline-flex; flex-direction:column; text-align:center; vertical-align:middle; margin:0 .18em;}
+  .frac .num{padding:0 .45em 2px;} .frac .den{padding:2px .45em 0; border-top:2px solid currentColor;}
+  table{border-collapse:collapse; width:100%; margin:14px 0; font-size:.95rem; background:#fff;
+    border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  th,td{padding:9px 12px; border-bottom:1px solid var(--line); text-align:center;}
+  th{background:var(--navy); color:#fff; font-weight:600;}
+  td:first-child,th:first-child{text-align:right;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#FAFBFC;}
+  code{background:#EEF1F5; padding:1px 6px; border-radius:5px; font-family:Consolas,monospace; direction:ltr; display:inline-block;}
+  figure{margin:18px 0; text-align:center;}
+  figure svg{max-width:100%; height:auto;}
+  figcaption{color:var(--muted); font-size:.85rem; margin-top:6px;}
+  .calc{background:#fff; border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:12px;
+    padding:16px 18px; margin:16px 0; box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .calc-head{font-weight:700; color:var(--navy); margin-bottom:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .badge{background:var(--blue); color:#fff; font-size:.68rem; padding:2px 9px; border-radius:20px; font-weight:600;}
+  .field-row{display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;}
+  .field{display:flex; flex-direction:column; gap:4px;}
+  .field label{font-size:.85rem; color:var(--muted);}
+  .field input{width:110px; padding:8px 10px; border:1.5px solid var(--line); border-radius:8px; font-size:1rem; direction:ltr; text-align:left;}
+  .field input:focus{outline:none; border-color:var(--blue);}
+  button.go{background:var(--blue); color:#fff; border:none; padding:9px 18px; border-radius:8px; font-size:.95rem; cursor:pointer; font-weight:600; transition:.15s;}
+  button.go:hover{background:var(--navy);}
+  .result{margin-top:12px; padding:10px 14px; border-radius:8px; background:var(--green-tint); color:var(--green);
+    font-weight:700; direction:ltr; text-align:right; min-height:1.3em; border:1px solid #CDE8D6;}
+  .radio-row{display:flex; gap:16px; margin:4px 0;} .radio-row label{font-size:.92rem; cursor:pointer;}
+  .hint{font-size:.8rem; color:var(--muted); margin-top:8px;}
+  /* intuition box */
+  .intuition{background:var(--teal-tint); border-right:5px solid var(--teal); border-radius:10px; padding:14px 18px; margin:16px 0;}
+  .intuition h4{margin:0 0 8px; color:#0B6E63; font-size:1.05rem;}
+  .intuition p{margin:8px 0;} .intuition b{color:#0B6E63;}
+  /* focus (מיקוד) */
+  .focus-grid{display:flex; flex-wrap:wrap; gap:14px; margin:14px 0;}
+  .focus-in,.focus-out{flex:1; min-width:260px; border-radius:10px; padding:14px 18px;}
+  .focus-in{background:var(--green-tint); border-right:5px solid var(--green);}
+  .focus-out{background:#FCEEEE; border-right:5px solid var(--red);}
+  .focus-in h4{margin:0 0 8px; color:#0F6B33;} .focus-out h4{margin:0 0 8px; color:#A02B20;}
+  .focus-in ul,.focus-out ul{margin:6px 0 0; padding-right:20px;} .focus-in li,.focus-out li{margin:6px 0;}
+  .tag-in{background:var(--green); color:#fff; font-size:.62rem; padding:3px 9px; border-radius:20px; font-weight:700; vertical-align:middle;}
+  .note-out{background:#FCEEEE; border:1px solid #F3C9C4; color:#A02B20; border-radius:8px; padding:8px 12px; font-size:.86rem; margin:12px 0;}
+  .roadmap{background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 20px; margin:16px 0;}
+  .roadmap li{margin:9px 0;}
+  details.trap{background:var(--amber-tint); border-right:5px solid var(--amber); border-radius:10px; padding:4px 18px; margin:18px 0;}
+  details.trap summary{cursor:pointer; color:var(--amber); font-size:1.05rem; font-weight:700; padding:10px 0; list-style:none;}
+  details.trap summary::-webkit-details-marker{display:none;}
+  details.trap summary::after{content:" ▾"; font-size:.8rem;} details.trap[open] summary::after{content:" ▴";}
+  details.trap ul{margin:0 0 10px; padding-right:20px;} details.trap li{margin:8px 0;}
+  .src{color:var(--amber); font-weight:600; font-size:.85rem;}
+  details.qc{background:#F4F8FC; border:1px solid var(--line); border-radius:10px; padding:2px 16px; margin:14px 0;}
+  details.qc summary{cursor:pointer; padding:11px 0; font-weight:600; color:var(--navy); list-style:none;}
+  details.qc summary::-webkit-details-marker{display:none;}
+  details.qc summary::before{content:"❓ ";} details.qc[open] summary::before{content:"💡 ";}
+  details.qc .ans{padding:0 0 14px; color:var(--ink);}
+  hr{border:none; border-top:1px solid var(--line); margin:38px 0;}
+  .foot{color:var(--muted); font-size:.9rem; text-align:center; margin-top:32px;}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <span class="brand">⚡ חשמל · 5 יח"ל</span>
+  <a href="#mikud">🎯 מיקוד</a>
+  <a href="#t1">1 · זרם</a><a href="#t2">2 · סגולית</a><a href="#t3">3 · הספק</a>
+  <a href="#t4">4 · טור</a><a href="#t5">5 · מקביל</a><a href="#t6">6 · מעורב</a>
+  <a href="#t7">7 · מתח הדקים</a><a href="#t8">8 · נתק/קצר</a>
+</nav>
+
+<div class="wrap">
+<header class="doc">
+  <h1>📘 סיכום מאסטר – חשמל</h1>
+  <div class="sub">מסמך מרכזי אינטראקטיבי · מוסבר מהיסוד · מעוגן בדף הנוסחאות הרשמי ובשאלוני הבגרות</div>
+</header>
+
+<section id="mikud" style="margin-top:26px;">
+  <h2 class="topic" style="font-size:1.35rem;">🎯 מיקוד בגרות 2026 — חשמל (שאלון 036371)</h2>
+  <p>הקובץ מותאם למיקוד הרשמי של תשפ"ו. כל שמונת הנושאים שבמסמך נמצאים <b>בתוך המיקוד</b>. להלן מה כן ומה לא נכלל ביחידת החשמל:</p>
+  <div class="focus-grid">
+    <div class="focus-in">
+      <h4>✓ נכלל במיקוד</h4>
+      <ul>
+        <li><b>מעגלי זרם ישר:</b> זרם, חוק אום, התנגדות סגולית, הספק ונצילות</li>
+        <li>חיבור נגדים בטור, במקביל ומעורב</li>
+        <li>כא"מ ומתח הדקים</li>
+        <li>נתק, קצר ומכשירים אידיאליים</li>
+        <li>חוק קולון (בסיסי) ושדה אלקטרוסטטי (בסיסי)</li>
+        <li>פוטנציאל והפרש פוטנציאלים (בסיסי)</li>
+        <li>שדה מגנטי (בסיסי) והשראה אלקטרומגנטית (בסיסי)</li>
+      </ul>
+    </div>
+    <div class="focus-out">
+      <h4>✗ מחוץ למיקוד</h4>
+      <ul>
+        <li><b>קיבול וקבלים</b> — לא תהיה שאלה (כולל טעינה/פריקה)</li>
+        <li><b>חוקי קירכהוף</b> ו<b>חיבור מקורות</b> (סעיף 3.7)</li>
+        <li>חוק גאוס (כל הסעיף)</li>
+        <li>עקרון הסופרפוזיציה לחישוב כוחות/שדות</li>
+        <li>הארקה, הטיית אלומת אלקטרונים, תותח אלקטרונים, אוסילוסקופ, יחידת eV</li>
+        <li>שדה מגנטי ממקורות (תיל ארוך, כריכה, סילונית)</li>
+        <li>יישומים טכנולוגיים של השראה · משוואות מקסוול</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note-out">⚠️ שים לב: מבנה הבחינה החדש — עונים על 3 שאלות מתוך 6, כל שאלה 36 נק', אך הצבירה המרבית היא 100 נק'.</div>
+</section>
+
+<div class="intuition">
+  <h4>🌊 הרעיון הגדול לפני שמתחילים: חשמל זה כמו מים בצינור</h4>
+  <p>לאורך כל היחידה ישרת אותך דימוי אחד פשוט. מערכת חשמלית דומה למערכת של צינורות מים:</p>
+  <table>
+    <thead><tr><th>בחשמל</th><th>במים (האנלוגיה)</th><th>במילים פשוטות</th></tr></thead>
+    <tbody>
+      <tr><td>מתח (V)</td><td>הפרש גובה / לחץ</td><td>ה"דחיפה" שמניעה את הזרימה</td></tr>
+      <tr><td>זרם (I)</td><td>כמות המים שזורמת בשנייה</td><td>כמה "חומר" עובר בשנייה</td></tr>
+      <tr><td>התנגדות (R)</td><td>כמה הצינור צר</td><td>כמה קשה לזרימה לעבור</td></tr>
+      <tr><td>סוללה</td><td>משאבת מים</td><td>מה שיוצר את הדחיפה</td></tr>
+    </tbody>
+  </table>
+  <p>אם תזכור את הטבלה הזו, רוב הנושאים יתבהרו מאליהם.</p>
+</div>
+
+<h3>מקרא סימונים</h3>
+<table>
+  <thead><tr><th>סימון</th><th>פירוש</th><th>יחידה</th></tr></thead>
+  <tbody>
+    <tr><td><code>I</code></td><td>זרם</td><td>A (אמפר)</td></tr>
+    <tr><td><code>V</code></td><td>מתח</td><td>V (וולט)</td></tr>
+    <tr><td><code>R</code></td><td>התנגדות</td><td>Ω (אוהם)</td></tr>
+    <tr><td><code>ρ</code></td><td>התנגדות סגולית</td><td>Ω·m</td></tr>
+    <tr><td><code>ℓ</code></td><td>אורך תיל</td><td>m</td></tr>
+    <tr><td><code>A</code></td><td>שטח חתך</td><td>m²</td></tr>
+    <tr><td><code>P</code></td><td>הספק</td><td>W (ואט)</td></tr>
+    <tr><td><code>η</code></td><td>נצילות</td><td>– (יחס)</td></tr>
+    <tr><td><code>ε</code></td><td>כא"מ</td><td>V</td></tr>
+    <tr><td><code>r</code></td><td>התנגדות פנימית</td><td>Ω</td></tr>
+  </tbody>
+</table>
+
+<!-- ===== 1 ===== -->
+<section id="t1">
+  <h2 class="topic"><span class="n">1</span> זרם חשמלי וחוק אום <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p>כל חומר עשוי מאטומים, ובתוך מתכות יש <b>אלקטרונים חופשיים</b> — חלקיקים זעירים בעלי מטען חשמלי שיכולים לזוז. בדרך כלל הם נעים אקראית ולא הולכים לשום מקום. אבל אם יוצרים <b>הפרש מתח</b> בין שני קצוות של חוט (למשל מחברים סוללה), נוצר "כוח דוחף" שמסדר את כולם לנוע לאותו כיוון. התנועה המסודרת הזו היא ה<b>זרם החשמלי</b>.</p>
+    <p>חשוב על נהר: בלי שיפוע המים עומדים; ברגע שיש הפרש גובה — הם זורמים. ה<b>מתח</b> הוא השיפוע, וה<b>זרם</b> הוא כמות המים שעוברת בכל רגע.</p>
+    <p><b>חוק אום</b> רק מקשר את שלושת הגדלים: דוחפים חזק יותר (מתח גבוה) ⟵ זורם יותר; הצינור צר יותר (התנגדות גבוהה) ⟵ זורם פחות.</p>
+  </div>
+
+  <p class="def"><b>זרם</b> = קצב מעבר המטען דרך חתך במוליך. אם בשנייה אחת עובר מטען גדול יותר — הזרם חזק יותר. היחידה היא <b>אמפר</b>, ואמפר אחד פירושו מעבר של קולון אחד של מטען בכל שנייה.</p>
+
+  <figure>
+    <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <rect x="40" y="10" width="240" height="50" rx="10" fill="#EAF1FA" stroke="#1E5FA8" stroke-width="2"/>
+      <text x="160" y="40" text-anchor="middle" font-size="15" fill="#1F2A37">הפרש פוטנציאלים (מתח)</text>
+      <rect x="40" y="90" width="240" height="50" rx="10" fill="#EAF1FA" stroke="#1E5FA8" stroke-width="2"/>
+      <text x="160" y="120" text-anchor="middle" font-size="15" fill="#1F2A37">שדה חשמלי במוליך</text>
+      <rect x="40" y="170" width="240" height="50" rx="10" fill="#EAF1FA" stroke="#1E5FA8" stroke-width="2"/>
+      <text x="160" y="200" text-anchor="middle" font-size="15" fill="#1F2A37">תנועת מטענים מסודרת</text>
+      <rect x="40" y="250" width="240" height="50" rx="10" fill="#1E5FA8" stroke="#15315E" stroke-width="2"/>
+      <text x="160" y="280" text-anchor="middle" font-size="15" fill="#fff" font-weight="600">זרם חשמלי</text>
+      <g stroke="#5B6775" stroke-width="2"><line x1="160" y1="60" x2="160" y2="86"/><line x1="160" y1="140" x2="160" y2="166"/><line x1="160" y1="220" x2="160" y2="246"/></g>
+      <g fill="#5B6775"><polygon points="160,90 154,80 166,80"/><polygon points="160,170 154,160 166,160"/><polygon points="160,250 154,240 166,240"/></g>
+    </svg>
+    <figcaption>שרשרת היווצרות הזרם: ממתח ⟵ עד זרם</figcaption>
+  </figure>
+
+  <h3>נוסחאות</h3>
+  <div class="eq">זרם רגעי: &nbsp; <i>i</i> = <span class="frac"><span class="num"><i>dq</i></span><span class="den"><i>dt</i></span></span></div>
+  <p class="read">קריאה במילים: הזרם הוא <b>כמה מטען (dq) עבר חלקי כמה זמן (dt)</b> — כלומר קצב מעבר המטען.</p>
+  <div class="eq">חוק אום: &nbsp; <i>V</i> = <i>I</i> · <i>R</i></div>
+  <p class="read">קריאה במילים: ה<b>מתח</b> שווה ל<b>זרם</b> כפול ה<b>התנגדות</b>. אם יודעים שניים מהשלושה — תמיד אפשר למצוא את השלישי.</p>
+
+  <div class="calc">
+    <div class="calc-head">🧮 מחשבון חוק אום <span class="badge">מלא 2 שדות</span></div>
+    <div class="field-row">
+      <div class="field"><label>V (וולט)</label><input id="ohm-V" type="number" placeholder="?"></div>
+      <div class="field"><label>I (אמפר)</label><input id="ohm-I" type="number" placeholder="?"></div>
+      <div class="field"><label>R (אוהם)</label><input id="ohm-R" type="number" placeholder="?"></div>
+      <button class="go" onclick="calcOhm()">חשב</button>
+    </div>
+    <div class="result" id="ohm-out"></div>
+    <div class="hint">השאר שדה אחד ריק — הוא יחושב מהשניים האחרים.</div>
+  </div>
+
+  <details class="qc">
+    <summary>בדוק את עצמך: מכפילים את המתח על נגד קבוע פי 2 — מה קורה לזרם?</summary>
+    <div class="ans">הזרם <b>גדל פי 2</b>. לפי <i>I = V/R</i>, כשההתנגדות קבועה הזרם פרופורציוני למתח. כמו לפתוח את הברז חזק יותר — יותר מים זורמים.</div>
+  </details>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li><b>עקביות יחידות:</b> תמיד אוהם, אמפר, וולט (SI).</li>
+      <li><b>חוק אום חל על נגד אוהמי</b> שבו <i>R</i> קבוע. בנורה ההתנגדות עולה עם הטמפרטורה, ולכן הקשר כבר לא קו ישר פשוט.</li>
+    </ul>
+  </details>
+</section>
+<hr>
+
+<!-- ===== 2 ===== -->
+<section id="t2">
+  <h2 class="topic"><span class="n">2</span> התנגדות סגולית <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p>למה לחוט נחושת קל יותר להעביר חשמל מאשר לחוט ברזל באותו גודל? כי כל <b>חומר</b> מפריע לזרם אחרת. המספר שמתאר "כמה החומר עצמו מפריע" נקרא <b>התנגדות סגולית (ρ)</b>.</p>
+    <p>חשוב על ריצה דרך תווכים שונים: באוויר קל לרוץ, במים קשה יותר, בבוץ קשה מאוד. אותו אדם, אותו מרחק — אבל ה"חומר" שמסביב קובע כמה קשה. בדיוק כך החומר קובע את ההתנגדות הסגולית.</p>
+    <p>אבל לא רק החומר קובע את ההתנגדות של חוט ספציפי — גם <b>הצורה</b>: חוט <b>ארוך</b> מקשה יותר (יש יותר דרך לעבור), וחוט <b>עבה</b> מקל (יש יותר מקום לזרום). זו בדיוק הנוסחה למטה.</p>
+  </div>
+
+  <p class="def"><b>חשוב להבדיל:</b> <b>התנגדות סגולית (ρ)</b> = תכונה של החומר בלבד (קבועה לנחושת, קבועה לברזל…). <b>התנגדות (R)</b> = של גוף מסוים, ותלויה גם בחומר וגם במידות שלו.</p>
+
+  <figure>
+    <svg viewBox="0 0 420 215" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <ellipse cx="330" cy="110" rx="20" ry="35" fill="#CFE0F2" stroke="#1F2A37" stroke-width="2.5"/>
+      <rect x="90" y="75" width="240" height="70" fill="#EAF1FA" stroke="none"/>
+      <line x1="90" y1="75" x2="330" y2="75" stroke="#1F2A37" stroke-width="2.5"/>
+      <line x1="90" y1="145" x2="330" y2="145" stroke="#1F2A37" stroke-width="2.5"/>
+      <ellipse cx="90" cy="110" rx="20" ry="35" fill="#9FC3E8" stroke="#1F2A37" stroke-width="2.5"/>
+      <line x1="90" y1="110" x2="45" y2="110" stroke="#1F2A37" stroke-width="1.5"/>
+      <text x="40" y="115" font-size="17" text-anchor="end" fill="#15315E" font-style="italic">A</text>
+      <line x1="90" y1="180" x2="330" y2="180" stroke="#1F2A37" stroke-width="1.5"/>
+      <polygon points="90,180 100,176 100,184" fill="#1F2A37"/><polygon points="330,180 320,176 320,184" fill="#1F2A37"/>
+      <line x1="90" y1="172" x2="90" y2="188" stroke="#1F2A37" stroke-width="1.5"/><line x1="330" y1="172" x2="330" y2="188" stroke="#1F2A37" stroke-width="1.5"/>
+      <text x="210" y="202" font-size="17" text-anchor="middle" fill="#15315E" font-style="italic">ℓ</text>
+      <text x="210" y="116" font-size="16" text-anchor="middle" fill="#15315E" font-style="italic">ρ</text>
+    </svg>
+    <figcaption>שלושת הגורמים: החומר (ρ), האורך (ℓ) ושטח החתך (A)</figcaption>
+  </figure>
+
+  <h3>נוסחה</h3>
+  <div class="eq"><i>R</i> = <span class="frac"><span class="num"><i>ρ</i> · <i>ℓ</i></span><span class="den"><i>A</i></span></span></div>
+  <p class="read">קריאה במילים: ההתנגדות = החומר (ρ) כפול האורך (ℓ), חלקי שטח החתך (A). אורך <b>למעלה</b> בשבר ⟵ מגדיל; שטח <b>למטה</b> בשבר ⟵ מקטין.</p>
+
+  <div class="calc">
+    <div class="calc-head">🧮 מחשבון התנגדות תיל <span class="badge">R = ρℓ/A</span></div>
+    <div class="field-row">
+      <div class="field"><label>ρ (Ω·m)</label><input id="r-rho" type="number" placeholder="1.7e-8"></div>
+      <div class="field"><label>ℓ (m)</label><input id="r-L" type="number" placeholder="2"></div>
+      <div class="field"><label>A (m²)</label><input id="r-A" type="number" placeholder="1e-6"></div>
+      <button class="go" onclick="calcRho()">חשב</button>
+    </div>
+    <div class="result" id="r-out"></div>
+    <div class="hint">דוגמה: נחושת ρ≈1.7×10⁻⁸. מציג גם R/ℓ (התנגדות ליחידת אורך).</div>
+  </div>
+
+  <h3>תלות איכותית</h3>
+  <table>
+    <thead><tr><th>הגדל את…</th><th>ההתנגדות</th><th>סוג הקשר</th><th>אנלוגיית המים</th></tr></thead>
+    <tbody>
+      <tr><td>אורך התיל (ℓ)</td><td>גדלה</td><td>ישר</td><td>צינור ארוך יותר — קשה יותר</td></tr>
+      <tr><td>שטח החתך (A)</td><td>קטנה</td><td>הפוך</td><td>צינור עבה יותר — קל יותר</td></tr>
+    </tbody>
+  </table>
+
+  <details class="qc">
+    <summary>בדוק את עצמך: מכפילים את אורך התיל פי 2 — מה קורה ל-R?</summary>
+    <div class="ans">ההתנגדות <b>גדלה פי 2</b> (יחס ישר לאורך). אם בנוסף מכפילים גם את שטח החתך פי 2 — ההתנגדות חוזרת לערכה המקורי, כי האורך מכפיל וההתנגדות נחלקת בשטח.</div>
+  </details>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li><b>התנגדות ליחידת אורך</b> <span class="src">(שאלון 2024, שאלה 3ג)</span> — גודל המסומן בשאלה באות נפרדת, ושווה ל-
+        <div class="eq sm"><span class="frac"><span class="num"><i>R</i></span><span class="den"><i>ℓ</i></span></span> = <span class="frac"><span class="num"><i>ρ</i></span><span class="den"><i>A</i></span></span></div>
+        עבור מוט אחיד עם מגע נייד, התנגדות החלק הפעיל פרופורציונית לאורכו.</li>
+      <li><b>מלכודת שטח החתך:</b> אם נתון רדיוס/קוטר ⟵ חשב <code>A = πr²</code>, והמר יחידות (mm ⟵ m) לפני ההצבה.</li>
+      <li><b>שיפוע גרף:</b> במדידת התנגדות כפונקציה של אורך, השיפוע הוא <i>ρ</i>/<i>A</i>.</li>
+    </ul>
+  </details>
+</section>
+<hr>
+
+<!-- ===== 3 ===== -->
+<section id="t3">
+  <h2 class="topic"><span class="n">3</span> הספק חשמלי ונצילות <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p><b>הספק</b> = כמה אנרגיה נמסרת או "נשרפת" בכל שנייה. נורה של 100W צורכת יותר אנרגיה בשנייה מנורה של 40W — ולכן מאירה חזק יותר, מתחממת יותר, ומעלה יותר את חשבון החשמל. ה"ואט" שכתוב על כל מכשיר חשמלי הוא בדיוק ההספק שלו.</p>
+    <p><b>נצילות</b> = איזה חלק מהאנרגיה באמת הולך למטרה, ואיזה חלק מתבזבז (בדרך כלל לחום מיותר). חשוב על מכונית: חלק מהדלק מניע אותה קדימה (מנוצל), וחלק הופך לחום של המנוע (מבוזבז). גם סוללה מבזבזת חלק מהאנרגיה על ה"חיכוך הפנימי" שלה — ההתנגדות הפנימית.</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <rect x="110" y="12" width="200" height="50" rx="10" fill="#1E5FA8" stroke="#15315E" stroke-width="2"/>
+      <text x="210" y="42" text-anchor="middle" font-size="15" fill="#fff" font-weight="600">הספק מושקע (סוללה)</text>
+      <rect x="20" y="135" width="180" height="50" rx="10" fill="#EAF5EE" stroke="#15803D" stroke-width="2"/>
+      <text x="110" y="165" text-anchor="middle" font-size="15" fill="#1F2A37">הספק מנוצל</text>
+      <rect x="220" y="135" width="180" height="50" rx="10" fill="#FBF3E6" stroke="#B45309" stroke-width="2"/>
+      <text x="310" y="165" text-anchor="middle" font-size="15" fill="#1F2A37">הספק מבוזבז</text>
+      <g stroke="#5B6775" stroke-width="2" fill="none"><line x1="210" y1="62" x2="110" y2="131"/><line x1="210" y1="62" x2="310" y2="131"/></g>
+      <polygon points="110,135 110,121 120,128" fill="#5B6775"/><polygon points="310,135 310,121 300,128" fill="#5B6775"/>
+    </svg>
+    <figcaption>ההספק שמספקת הסוללה מתחלק למנוצל ולמבוזבז</figcaption>
+  </figure>
+
+  <h3>נוסחאות</h3>
+  <div class="eq">עבודת הכוח החשמלי: &nbsp; <i>W</i><sub>AB</sub> = <i>q</i> · <i>V</i><sub>AB</sub> = <i>V</i><sub>AB</sub> · <i>I</i> · <i>t</i></div>
+  <p class="read">קריאה: כמה <b>אנרגיה</b> הומרה. תלוי בכמות המטען, במתח, ובזמן שעבר.</p>
+  <div class="eq">הספק חשמלי: &nbsp; <i>P</i> = <i>V</i><sub>AB</sub> · <i>I</i></div>
+  <p class="read">קריאה: ההספק = מתח כפול זרם. זה הבסיס — שתי הצורות הבאות נגזרות ממנו עם חוק אום.</p>
+  <div class="eq">צורות נגזרות: &nbsp; <i>P</i> = <i>I</i><sup>2</sup><i>R</i> &nbsp;=&nbsp; <span class="frac"><span class="num"><i>V</i><sup>2</sup></span><span class="den"><i>R</i></span></span></div>
+  <div class="eq">נצילות: &nbsp; <i>η</i> = <span class="frac"><span class="num"><i>P</i><sub>eff</sub></span><span class="den"><i>P</i><sub>in</sub></span></span></div>
+  <p class="read">קריאה: הנצילות = ההספק המנוצל חלקי ההספק שהושקע. תמיד בין 0 ל-1 (או 0%–100%).</p>
+
+  <div class="calc">
+    <div class="calc-head">🧮 מחשבון הספק <span class="badge">בוחר נוסחה אוטומטית</span></div>
+    <div class="field-row">
+      <div class="field"><label>V (וולט)</label><input id="p-V" type="number" placeholder="?"></div>
+      <div class="field"><label>I (אמפר)</label><input id="p-I" type="number" placeholder="?"></div>
+      <div class="field"><label>R (אוהם)</label><input id="p-R" type="number" placeholder="?"></div>
+      <button class="go" onclick="calcPow()">חשב</button>
+    </div>
+    <div class="result" id="p-out"></div>
+    <div class="hint">מלא זוג כלשהו: (V,I) · (I,R) · (V,R).</div>
+  </div>
+
+  <h3>איזו צורת הספק לבחור?</h3>
+  <table>
+    <thead><tr><th>הגודל המשותף</th><th>החיבור הטיפוסי</th><th>הנוסחה הנוחה</th></tr></thead>
+    <tbody>
+      <tr><td>זרם משותף</td><td>טור</td><td><code>P = I²R</code></td></tr>
+      <tr><td>מתח משותף</td><td>מקביל</td><td><code>P = V²/R</code></td></tr>
+    </tbody>
+  </table>
+
+  <details class="qc">
+    <summary>בדוק את עצמך: הזרם גדל פי 3 — פי כמה גדל ההספק המבוזבז בסוללה?</summary>
+    <div class="ans">ההספק המבוזבז הוא <code>P = I²r</code>, תלוי ב-<b>ריבוע</b> הזרם ⟵ גדל <b>פי 9</b>. זו הסיבה שמשיכת זרם גדול מאוד מבזבזת המון אנרגיה לחום.</div>
+  </details>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li><b>הספק מבוזבז גדל כריבוע הזרם</b> <span class="src">(שאלון 2024, שאלה 4ד)</span> — <code>P = I²r</code>. זרם פי 3 ⟵ בזבוז פי 9.</li>
+      <li><b>"הספק מנוצל מקסימלי" ≠ "נצילות מקסימלית"</b> <span class="src">(שאלון 2025, שאלה 3ד)</span> — נצילות מקסימלית בזרם מינימלי.</li>
+      <li><b>הנצילות עלולה להיות מוגדרת מחדש בשאלה</b> <span class="src">(שאלון 2023, שאלה 3ו)</span> — קרא תמיד את ההגדרה הספציפית.</li>
+      <li><b>גזירת ביטוי כללי</b> <span class="src">(שאלון 2025, שאלה 3ב)</span> — הצבת מתח הדקים בנוסחת ההספק:
+        <div class="eq sm"><i>P</i> = −<span class="frac"><span class="num"><i>V</i><sup>2</sup></span><span class="den"><i>r</i></span></span> + <span class="frac"><span class="num"><i>V</i> · <i>ε</i></span><span class="den"><i>r</i></span></span></div>
+      </li>
+    </ul>
+  </details>
+</section>
+<hr>
+
+<!-- ===== 4 ===== -->
+<section id="t4">
+  <h2 class="topic"><span class="n">4</span> חיבור נגדים בטור <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p>חיבור <b>בטור</b> = הכול על קו אחד, רכיב אחרי רכיב, בלי הסתעפויות. דמיין <b>שרשרת אורות חג ישנה</b>: אם נורה אחת נשרפת — כל השרשרת נכבית, כי שברנו את המסלול היחיד שדרכו עבר הזרם.</p>
+    <p>מכיוון שיש רק דרך אחת — <b>אותו זרם בדיוק</b> חייב לעבור דרך כל רכיב (כמו מים בצינור אחד ישר: אותה כמות עוברת בכל קטע). אבל ה"דחיפה" (המתח) <b>מתחלקת</b> בין הרכיבים: כל נגד "גוזל" חלק מהמתח.</p>
+  </div>
+
+  <ul class="props">
+    <li><b>הזרם זהה</b> בכל הנגדים.</li>
+    <li><b>המתחים מתחלקים</b> ומסתכמים למתח הכולל.</li>
+    <li>הנגד <b>הגדול</b> ביותר "גוזל" את <b>נתח המתח</b> הגדול ביותר.</li>
+    <li>ההתנגדות השקולה תמיד <b>גדולה</b> מכל נגד בנפרד (הוספת מכשול על אותו קו רק מקשה).</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <g stroke="#1F2A37" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <line x1="60" y1="50" x2="90" y2="50"/><line x1="150" y1="50" x2="190" y2="50"/>
+        <line x1="250" y1="50" x2="290" y2="50"/><line x1="350" y1="50" x2="390" y2="50"/>
+        <line x1="390" y1="50" x2="390" y2="170"/><line x1="390" y1="170" x2="60" y2="170"/>
+        <line x1="60" y1="170" x2="60" y2="118"/><line x1="60" y1="92" x2="60" y2="50"/></g>
+      <line x1="44" y1="92" x2="76" y2="92" stroke="#1F2A37" stroke-width="2.5"/>
+      <line x1="52" y1="118" x2="68" y2="118" stroke="#1F2A37" stroke-width="6"/>
+      <text x="83" y="90" font-size="14" fill="#1F2A37">+</text><text x="83" y="125" font-size="14" fill="#1F2A37">−</text>
+      <text x="26" y="112" font-size="18" fill="#15315E" font-style="italic">ε</text>
+      <g fill="#fff" stroke="#1F2A37" stroke-width="2.5"><rect x="90" y="40" width="60" height="20"/><rect x="190" y="40" width="60" height="20"/><rect x="290" y="40" width="60" height="20"/></g>
+      <text x="120" y="31" font-size="14" text-anchor="middle" fill="#15315E">R₁</text>
+      <text x="220" y="31" font-size="14" text-anchor="middle" fill="#15315E">R₂</text>
+      <text x="320" y="31" font-size="14" text-anchor="middle" fill="#15315E">R₃</text>
+      <polygon points="390,126 384,112 396,112" fill="#C0392B"/><text x="400" y="126" font-size="15" fill="#C0392B" font-style="italic">I</text>
+    </svg>
+    <figcaption>מעגל טורי: זרם <i>I</i> יחיד עובר בכל הנגדים</figcaption>
+  </figure>
+  <div class="eq"><i>R</i><sub>T</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub> + <i>R</i><sub>3</sub> + …</div>
+  <p class="read">פשוט מחברים את כל ההתנגדויות.</p>
+  <div class="eq sm">חלוקת מתח: &nbsp; <i>V</i><sub>k</sub> = <i>I</i> · <i>R</i><sub>k</sub></div>
+  <p class="read">המתח על כל נגד = הזרם המשותף כפול ההתנגדות שלו.</p>
+
+  <div class="calc">
+    <div class="calc-head">🧮 מחשבון התנגדות שקולה <span class="badge">טור / מקביל</span></div>
+    <div class="field-row">
+      <div class="field" style="flex:1; min-width:200px;"><label>ערכי התנגדות (מופרדים בפסיק)</label>
+        <input id="eq-vals" type="text" placeholder="10, 20, 30" style="width:100%; direction:ltr; text-align:left;"></div>
+      <button class="go" onclick="calcEq()">חשב</button>
+    </div>
+    <div class="radio-row">
+      <label><input type="radio" name="eq-mode" value="series" checked> בטור</label>
+      <label><input type="radio" name="eq-mode" value="parallel"> במקביל</label>
+    </div>
+    <div class="result" id="eq-out"></div>
+  </div>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li>ההתנגדות השקולה <b>תמיד גדולה</b> מכל אחד מהנגדים בנפרד.</li>
+      <li>אם נגד אחד <b>נשרף/נפתח</b> (נתק) ⟵ הזרם בכל המעגל הטורי מתאפס.</li>
+    </ul>
+  </details>
+</section>
+<hr>
+
+<!-- ===== 5 ===== -->
+<section id="t5">
+  <h2 class="topic"><span class="n">5</span> חיבור נגדים במקביל <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p>חיבור <b>במקביל</b> = כמה מסלולים נפרדים בין אותן שתי נקודות. דמיין <b>כביש שמתפצל לכמה נתיבים</b> ואז מתאחד: כל מכונית בוחרת נתיב, וכך עוברות יותר מכוניות בסך הכול.</p>
+    <p>כל מסלול מחובר לאותן שתי נקודות, ולכן על כולם <b>אותו מתח</b> (אותו "הפרש גובה" מההתחלה לסוף). אבל הזרם <b>מתחלק</b> בין המסלולים. וככל שמוסיפים עוד נתיב — קל יותר לזרם לעבור, ולכן ההתנגדות הכוללת דווקא <b>קטנה</b>.</p>
+    <p>זו הסיבה שבבית כל מכשיר מחובר במקביל: אם מכבים מנורה אחת, כל השאר ממשיכים לעבוד — כי לכל אחד יש מסלול נפרד משלו.</p>
+  </div>
+
+  <ul class="props">
+    <li><b>המתח זהה</b> על כל הנגדים.</li>
+    <li><b>הזרמים מתחלקים</b> ומסתכמים לזרם הכולל (שימור הזרם בצומת).</li>
+    <li>הנגד <b>הקטן</b> ביותר "מושך" את <b>נתח הזרם</b> הגדול ביותר.</li>
+    <li>ההתנגדות השקולה תמיד <b>קטנה</b> מהנגד הקטן ביותר.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <g stroke="#1F2A37" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <line x1="60" y1="50" x2="300" y2="50"/><line x1="60" y1="210" x2="300" y2="210"/>
+        <line x1="60" y1="50" x2="60" y2="118"/><line x1="60" y1="142" x2="60" y2="210"/>
+        <line x1="180" y1="50" x2="180" y2="100"/><line x1="180" y1="160" x2="180" y2="210"/>
+        <line x1="280" y1="50" x2="280" y2="100"/><line x1="280" y1="160" x2="280" y2="210"/></g>
+      <line x1="44" y1="118" x2="76" y2="118" stroke="#1F2A37" stroke-width="2.5"/>
+      <line x1="52" y1="142" x2="68" y2="142" stroke="#1F2A37" stroke-width="6"/>
+      <text x="83" y="116" font-size="14" fill="#1F2A37">+</text><text x="83" y="151" font-size="14" fill="#1F2A37">−</text>
+      <text x="26" y="136" font-size="18" fill="#15315E" font-style="italic">ε</text>
+      <g fill="#fff" stroke="#1F2A37" stroke-width="2.5"><rect x="170" y="100" width="20" height="60"/><rect x="270" y="100" width="20" height="60"/></g>
+      <text x="162" y="135" font-size="14" text-anchor="end" fill="#15315E">R₁</text>
+      <text x="262" y="135" font-size="14" text-anchor="end" fill="#15315E">R₂</text>
+      <g fill="#1F2A37"><circle cx="180" cy="50" r="3.5"/><circle cx="280" cy="50" r="3.5"/><circle cx="180" cy="210" r="3.5"/><circle cx="280" cy="210" r="3.5"/></g>
+      <polygon points="120,50 108,44 108,56" fill="#C0392B"/><text x="112" y="40" font-size="15" fill="#C0392B" font-style="italic">I</text>
+    </svg>
+    <figcaption>מעגל מקבילי: אותו מתח, הזרם מתחלק בין הענפים</figcaption>
+  </figure>
+  <div class="eq"><span class="frac"><span class="num">1</span><span class="den"><i>R</i><sub>T</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>R</i><sub>1</sub></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>R</i><sub>2</sub></span></span> + …</div>
+  <p class="read">שים לב: מחברים את <b>ההופכיים</b> (1 חלקי R), ובסוף הופכים בחזרה כדי לקבל את R<sub>T</sub>.</p>
+  <div class="eq sm">שני נגדים בלבד: &nbsp; <i>R</i><sub>T</sub> = <span class="frac"><span class="num"><i>R</i><sub>1</sub> · <i>R</i><sub>2</sub></span><span class="den"><i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span></span></div>
+  <p class="read">קיצור דרך שימושי לשני נגדים: "מכפלה חלקי סכום".</p>
+
+  <details class="qc">
+    <summary>בדוק את עצמך: מוסיפים נגד נוסף במקביל — מה קורה לזרם הכולל?</summary>
+    <div class="ans">ההתנגדות השקולה <b>קטנה</b>, ולכן הזרם הכולל דרך המקור <b>גדל</b> <span class="src">(שאלון 2024, שאלה 3ה)</span>. כמו פתיחת עוד נתיב בכביש — עוברות יותר מכוניות.</div>
+  </details>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li>ההתנגדות השקולה <b>תמיד קטנה</b> מהנגד הקטן ביותר.</li>
+      <li>קיצור (נגד 0Ω) במקביל ⟵ כל הזרם עובר דרכו, ושאר הנגדים "מנוטרלים".</li>
+      <li>אל תשכח להפוך בחזרה: אחרי שחיברת 1/R₁+1/R₂, צריך לקחת הופכי כדי לקבל את R<sub>T</sub>.</li>
+    </ul>
+  </details>
+</section>
+<hr>
+
+<!-- ===== 6 ===== -->
+<section id="t6">
+  <h2 class="topic"><span class="n">6</span> חיבור נגדים מעורב <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p>מעגלים אמיתיים כמעט תמיד <b>מערבבים</b> טור ומקביל. הבשורה הטובה: לא צריך טריק חדש — רק לפרק את הבעיה לחתיכות. הטריק הוא לפתור <b>בלוק קטן בכל פעם</b>, מבפנים החוצה: קודם מפשטים כל חבורת נגדים מקביליים למספר אחד, ואז מחברים את המספרים האלה בטור. כמו לפתור פאזל — מהחתיכות הקטנות אל התמונה השלמה.</p>
+  </div>
+
+  <p class="def">שילוב של טור ומקביל באותו מעגל. פותרים <b>צעד-אחר-צעד</b>.</p>
+  <ul class="props">
+    <li><b>1.</b> זהה תת-בלוקים מקביליים ⟵ חשב את ההתנגדות השקולה שלהם (מספר אחד).</li>
+    <li><b>2.</b> חבר אותם בטור עם שאר הנגדים ⟵ קבל את <i>R</i><sub>T</sub> הכוללת.</li>
+    <li><b>3.</b> חזור אחורה עם חוק אום כדי למצוא את הזרם והמתח בכל רכיב בנפרד.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <g stroke="#1F2A37" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <line x1="50" y1="60" x2="95" y2="60"/><line x1="155" y1="60" x2="250" y2="60"/>
+        <line x1="50" y1="200" x2="250" y2="200"/>
+        <line x1="50" y1="60" x2="50" y2="118"/><line x1="50" y1="142" x2="50" y2="200"/>
+        <line x1="170" y1="60" x2="170" y2="105"/><line x1="170" y1="155" x2="170" y2="200"/>
+        <line x1="250" y1="60" x2="250" y2="105"/><line x1="250" y1="155" x2="250" y2="200"/></g>
+      <line x1="34" y1="118" x2="66" y2="118" stroke="#1F2A37" stroke-width="2.5"/>
+      <line x1="42" y1="142" x2="58" y2="142" stroke="#1F2A37" stroke-width="6"/>
+      <text x="20" y="136" font-size="17" fill="#15315E" font-style="italic">ε</text>
+      <g fill="#fff" stroke="#1F2A37" stroke-width="2.5">
+        <rect x="95" y="50" width="60" height="20"/>
+        <rect x="160" y="105" width="20" height="50"/>
+        <rect x="240" y="105" width="20" height="50"/></g>
+      <text x="125" y="42" font-size="14" text-anchor="middle" fill="#15315E">R₁</text>
+      <text x="152" y="134" font-size="14" text-anchor="end" fill="#15315E">R₂</text>
+      <text x="268" y="134" font-size="14" text-anchor="start" fill="#15315E">R₃</text>
+      <g fill="#1F2A37"><circle cx="170" cy="60" r="3.5"/><circle cx="170" cy="200" r="3.5"/></g>
+    </svg>
+    <figcaption>דוגמה: <i>R</i><sub>1</sub> בטור עם הבלוק המקבילי (<i>R</i><sub>2</sub> ∥ <i>R</i><sub>3</sub>)</figcaption>
+  </figure>
+
+  <h3>דוגמה פתורה (ε = 12V, R₁=4Ω, R₂=6Ω, R₃=12Ω)</h3>
+  <p>שלב 1 — מפשטים את הבלוק המקבילי R₂∥R₃ למספר אחד:</p>
+  <div class="eq sm"><i>R</i><sub>2∥3</sub> = <span class="frac"><span class="num">6 · 12</span><span class="den">6 + 12</span></span> = 4 Ω</div>
+  <p>שלב 2 — מחברים בטור עם R₁ ומוצאים את הזרם הכולל:</p>
+  <div class="eq sm"><i>R</i><sub>T</sub> = 4 + 4 = 8 Ω &nbsp;⟶&nbsp; <i>I</i> = <span class="frac"><span class="num">12</span><span class="den">8</span></span> = 1.5 A</div>
+  <p>שלב 3 — חוזרים אחורה: המתח על הבלוק המקבילי, ואז הזרם בכל ענף:</p>
+  <div class="eq sm"><i>V</i><sub>2∥3</sub> = 1.5 · 4 = 6 V &nbsp;⟶&nbsp; <i>I</i><sub>2</sub> = 1 A , <i>I</i><sub>3</sub> = 0.5 A</div>
+  <p class="read">בדיקה: 1A + 0.5A = 1.5A = הזרם שנכנס לבלוק. ✓</p>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li><b>אל תחבר "באופן עיוור".</b> זהה קודם את הטופולוגיה — מה במקביל ומה בטור.</li>
+      <li>בתוך בלוק מקבילי <b>המתח משותף</b>; בתוך מקטע טורי <b>הזרם משותף</b>. החלפה ביניהם היא טעות נפוצה.</li>
+      <li>בדיקה תמיד: סכום הזרמים בענפים המקביליים = הזרם שנכנס לבלוק.</li>
+    </ul>
+  </details>
+  <div class="note-out">⚠️ מחוץ למיקוד 2026: <b>חוקי קירכהוף</b> הפורמליים וניתוח מעגלים מרובי-לולאות (סעיף 3.7). מספיק לדעת חיבורי טור/מקביל/מעורב פשוטים.</div>
+</section>
+<hr>
+
+<!-- ===== 7 ===== -->
+<section id="t7">
+  <h2 class="topic"><span class="n">7</span> כא"מ ומתח הדקים <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p>סוללה היא כמו <b>משאבת מים</b>. ה<b>כא"מ (ε)</b> — "כוח אלקטרו-מניע" — הוא ה"כוח המלא" של המשאבה, המתח המקסימלי שהיא יכולה לספק כשהיא לבדה.</p>
+    <p>אבל לכל משאבה אמיתית יש <b>חיכוך פנימי</b>. בסוללה זו ה<b>התנגדות הפנימית (r)</b> — מכשול קטן שיושב <b>בתוך</b> הסוללה עצמה. כשמתחילים למשוך זרם, חלק מה"כוח" מתבזבז כבר בפנים על המכשול הזה, ולכן המתח ש"יוצא החוצה" אל המעגל (<b>מתח ההדקים</b>) קטֵן מ-ε.</p>
+    <p>זו בדיוק הסיבה שכשמריצים משחק כבד בטלפון, המתח של הסוללה "צונח" — כי הזרם הגבוה מבזבז יותר על ההתנגדות הפנימית. וככל שהסוללה ישנה יותר, r שלה גדל, והצניחה מורגשת יותר.</p>
+  </div>
+
+  <p class="def"><b>מתח הדקים</b> = המתח שבאמת זמין על שני הקצוות (ההדקים) של הסוללה, אחרי שמורידים את מה ש"נבלע" בהתנגדות הפנימית.</p>
+  <div class="eq"><i>V</i><sub>ab</sub> = <i>ε</i> − <i>I</i> · <i>r</i></div>
+  <p class="read">קריאה: מתח ההדקים = הכא"מ המלא, פחות מה שאבד בפנים (זרם כפול התנגדות פנימית). יותר זרם ⟵ יותר אובדן ⟵ מתח נמוך יותר בחוץ.</p>
+
+  <figure>
+    <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <rect x="28" y="36" width="70" height="160" rx="6" fill="none" stroke="#8A94A3" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="63" y="30" font-size="11" text-anchor="middle" fill="#8A94A3">מקור מתח</text>
+      <g stroke="#1F2A37" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <line x1="63" y1="50" x2="63" y2="78"/><line x1="63" y1="92" x2="63" y2="125"/><line x1="63" y1="165" x2="63" y2="190"/>
+        <line x1="63" y1="50" x2="320" y2="50"/><line x1="63" y1="190" x2="320" y2="190"/>
+        <line x1="320" y1="50" x2="320" y2="105"/><line x1="320" y1="155" x2="320" y2="190"/></g>
+      <line x1="47" y1="78" x2="79" y2="78" stroke="#1F2A37" stroke-width="2.5"/>
+      <line x1="55" y1="92" x2="71" y2="92" stroke="#1F2A37" stroke-width="6"/>
+      <text x="40" y="72" font-size="15" fill="#15315E" font-style="italic">ε</text>
+      <rect x="53" y="125" width="20" height="40" fill="#fff" stroke="#1F2A37" stroke-width="2.5"/>
+      <text x="80" y="150" font-size="14" fill="#15315E" font-style="italic">r</text>
+      <rect x="310" y="105" width="20" height="50" fill="#fff" stroke="#1F2A37" stroke-width="2.5"/>
+      <text x="336" y="134" font-size="14" fill="#15315E" font-style="italic">R</text>
+      <circle cx="98" cy="50" r="3.5" fill="#1F2A37"/><text x="105" y="46" font-size="13" fill="#1F2A37">a</text>
+      <circle cx="98" cy="190" r="3.5" fill="#1F2A37"/><text x="105" y="204" font-size="13" fill="#1F2A37">b</text>
+    </svg>
+    <figcaption>מקור ממשי: ε ו-r יושבים בטור בתוך הסוללה; מתח ההדקים נמדד בין a ל-b</figcaption>
+  </figure>
+
+  <h3>הגרף: מתח הדקים כפונקציה של הזרם</h3>
+  <figure>
+    <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <g stroke="#1F2A37" stroke-width="2" fill="none"><line x1="50" y1="25" x2="50" y2="195"/><line x1="50" y1="195" x2="295" y2="195"/></g>
+      <polygon points="50,20 46,30 54,30" fill="#1F2A37"/><polygon points="300,195 290,191 290,199" fill="#1F2A37"/>
+      <line x1="50" y1="50" x2="255" y2="195" stroke="#1E5FA8" stroke-width="3"/>
+      <circle cx="50" cy="50" r="3" fill="#1E5FA8"/>
+      <text x="40" y="55" font-size="15" text-anchor="end" fill="#15315E" font-style="italic">ε</text>
+      <text x="42" y="20" font-size="14" text-anchor="end" fill="#1F2A37" font-style="italic">V</text>
+      <text x="300" y="212" font-size="14" fill="#1F2A37" font-style="italic">I</text>
+      <text x="170" y="100" font-size="13" fill="#1E5FA8">שיפוע = −r</text>
+      <text x="255" y="212" font-size="11" text-anchor="middle" fill="#5B6775">זרם קצר</text>
+    </svg>
+    <figcaption>קו ישר יורד: החיתוך עם ציר V הוא ε, השיפוע הוא −r. ככל שמושכים יותר זרם — המתח החוצה יורד.</figcaption>
+  </figure>
+
+  <div class="calc">
+    <div class="calc-head">🧮 מחשבון מתח הדקים <span class="badge">V = ε − I·r</span></div>
+    <div class="field-row">
+      <div class="field"><label>ε (וולט)</label><input id="tv-eps" type="number" placeholder="12"></div>
+      <div class="field"><label>I (אמפר)</label><input id="tv-I" type="number" placeholder="2"></div>
+      <div class="field"><label>r (אוהם)</label><input id="tv-r" type="number" placeholder="1"></div>
+      <button class="go" onclick="calcTerm()">חשב</button>
+    </div>
+    <div class="result" id="tv-out"></div>
+    <div class="hint">מציג גם את זרם הקצר ε/r.</div>
+  </div>
+
+  <table>
+    <thead><tr><th>מצב</th><th>תנאי</th><th>מתח הדקים / זרם</th><th>בשפה פשוטה</th></tr></thead>
+    <tbody>
+      <tr><td>מעגל פתוח (נתק)</td><td>I = 0</td><td>V<sub>ab</sub> = ε</td><td>לא מושכים זרם ⟵ אין אובדן ⟵ מתח מלא</td></tr>
+      <tr><td>זרם קצר</td><td>V<sub>ab</sub> = 0</td><td>I = ε / r</td><td>מושכים מקסימום ⟵ הכול נבלע בפנים</td></tr>
+    </tbody>
+  </table>
+
+  <details class="qc">
+    <summary>בדוק את עצמך: למה כשמדליקים מכשיר שצורך הרבה זרם, מתח ההדקים יורד?</summary>
+    <div class="ans">כי יותר זרם פירושו יותר אובדן על ההתנגדות הפנימית (<i>I·r</i> גדל), ולכן נשאר פחות מתח על ההדקים החיצוניים: <i>V = ε − I·r</i>.</div>
+  </details>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li><b>מתח ההדקים יורד</b> ככל שהזרם גדל — לכן גרף V(I) הוא <b>קו יורד</b> <span class="src">(שאלון 2023, שאלה 2)</span>.</li>
+      <li><b>נתק</b> ⟵ אין זרם ⟵ מד-מתח על ההדקים מראה את הכא"מ המלא ε.</li>
+      <li>הנצילות קשורה ישירות: <i>η</i> = V<sub>ab</sub>/ε כאשר ההתנגדות הפנימית היא הבזבוז היחיד.</li>
+    </ul>
+  </details>
+</section>
+<hr>
+
+<!-- ===== 8 ===== -->
+<section id="t8">
+  <h2 class="topic"><span class="n">8</span> נתק, קצר ומכשירים אידיאליים <span class="tag-in">✓ במיקוד</span></h2>
+
+  <div class="intuition">
+    <h4>💡 בגובה העיניים</h4>
+    <p><b>נתק (מעגל פתוח)</b> = המסלול שבור — כמו מתג כבוי או חוט מנותק. הזרם לא יכול להשלים סיבוב, ולכן <b>שום זרם לא זורם</b> (I=0).</p>
+    <p><b>קצר</b> = יצרנו "קיצור דרך" כמעט בלי שום התנגדות. פתאום זורם <b>זרם עצום</b>. זה מה שמפיל את ה"פקקים" בבית, מחמם חוטים ולפעמים גורם לניצוצות. בקצר המתח על הקטע המקוצר הוא 0, אבל הזרם מקסימלי.</p>
+    <p><b>מכשירי מדידה אידיאליים:</b> מד-זרם (אמפרמטר) מודד כמה זרם עובר, ולכן הוא חייב להיות "שקוף" — התנגדות 0, ממש כמו חוט רגיל, אחרת היה משנה את הזרם שהוא בא למדוד. מד-מתח (וולטמטר) מודד הפרש מתח "מהצד", ולכן הוא חייב <b>לא</b> למשוך זרם — התנגדות אינסופית, כמו נתק.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>מצב</th><th>התנגדות</th><th>זרם דרכו</th><th>מתח עליו</th></tr></thead>
+    <tbody>
+      <tr><td>נתק (מעגל פתוח)</td><td>∞</td><td>0</td><td>כל המתח נופל על הנתק</td></tr>
+      <tr><td>קצר</td><td>0</td><td>מקסימלי</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>מכשירי מדידה אידיאליים</h3>
+  <table>
+    <thead><tr><th>מכשיר</th><th>מה מודד</th><th>חיבור</th><th>התנגדות</th><th>מתנהג כמו</th></tr></thead>
+    <tbody>
+      <tr><td>מד-זרם (אמפרמטר)</td><td>זרם</td><td>בטור</td><td>0</td><td>קצר (חוט)</td></tr>
+      <tr><td>מד-מתח (וולטמטר)</td><td>מתח</td><td>במקביל</td><td>∞</td><td>נתק</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <g stroke="#1F2A37" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <line x1="50" y1="70" x2="90" y2="70"/><line x1="150" y1="70" x2="215" y2="70"/><line x1="255" y1="70" x2="350" y2="70"/>
+        <line x1="350" y1="70" x2="350" y2="210"/><line x1="350" y1="210" x2="50" y2="210"/>
+        <line x1="50" y1="210" x2="50" y2="138"/><line x1="50" y1="112" x2="50" y2="70"/>
+        <line x1="90" y1="70" x2="90" y2="35"/><line x1="150" y1="70" x2="150" y2="35"/>
+        <line x1="90" y1="35" x2="105" y2="35"/><line x1="150" y1="35" x2="135" y2="35"/></g>
+      <line x1="34" y1="112" x2="66" y2="112" stroke="#1F2A37" stroke-width="2.5"/>
+      <line x1="42" y1="138" x2="58" y2="138" stroke="#1F2A37" stroke-width="6"/>
+      <text x="22" y="132" font-size="16" fill="#15315E" font-style="italic">ε</text>
+      <rect x="90" y="60" width="60" height="20" fill="#fff" stroke="#1F2A37" stroke-width="2.5"/>
+      <text x="120" y="52" font-size="13" text-anchor="middle" fill="#15315E">R</text>
+      <circle cx="235" cy="70" r="20" fill="#fff" stroke="#15803D" stroke-width="2.5"/>
+      <text x="235" y="76" font-size="16" text-anchor="middle" fill="#15803D" font-weight="700">A</text>
+      <circle cx="120" cy="35" r="15" fill="#fff" stroke="#B45309" stroke-width="2.5"/>
+      <text x="120" y="40" font-size="14" text-anchor="middle" fill="#B45309" font-weight="700">V</text>
+    </svg>
+    <figcaption>מעגל מדידה נכון: אמפרמטר (A) בטור · וולטמטר (V) במקביל לנגד R</figcaption>
+  </figure>
+
+  <details class="qc">
+    <summary>בדוק את עצמך: מחליפים מקומות בין אמפרמטר לוולטמטר אידיאליים — מה קורה?</summary>
+    <div class="ans">האמפרמטר (R=0) מקצר את הדקי המקור ומודד <b>זרם קצר</b>; הוולטמטר (R=∞) פותח את המסלול לנגד, ולכן הוא מראה <b>0</b> ואין זרם דרך הנגד החיצוני <span class="src">(שאלון 2024, שאלה 4ה)</span>.</div>
+  </details>
+
+  <details class="trap" open>
+    <summary>🎯 דגשי בגרות ומלכודות</summary>
+    <ul>
+      <li><b>אמפרמטר חייב להיות בטור</b>; חיבורו במקביל מקצר את הרכיב.</li>
+      <li><b>וולטמטר חייב להיות במקביל</b>; חיבורו בטור פותח את המעגל (אין זרם).</li>
+      <li>נגד שמחובר במקביל ל<b>וולטמטר אידיאלי</b> — הזרם דרך הוולטמטר אפס, כל הזרם ממשיך בנגד.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="roadmap">
+  <h2 class="topic" style="font-size:1.35rem;">🗺️ מה עוד נכלל במיקוד (ונוסיף בהמשך)</h2>
+  <p>שמונת הנושאים שלמעלה מכסים את כל פרק <b>מעגלי הזרם הישר</b>. אלה שאר נושאי החשמל שבמיקוד 2026 — כל אחד ייכתב במלואו, באותו פורמט, כשתלמד אותו:</p>
+  <div class="roadmap">
+    <ul class="props">
+      <li><b>9 · חוק קולון (בסיסי)</b> — הכוח החשמלי בין מטענים נקודתיים. <span style="color:#A02B20;">ללא</span> השוואה לכבידה וללא סופרפוזיציה.</li>
+      <li><b>10 · השדה האלקטרוסטטי (בסיסי)</b> — מושג השדה ושדה של מטען נקודתי. <span style="color:#A02B20;">ללא</span> סופרפוזיציה לחישוב שדות וללא חוק גאוס.</li>
+      <li><b>11 · פוטנציאל והפרש פוטנציאלים (בסיסי)</b> — <span style="color:#A02B20;">ללא</span> הארקה, הטיית אלומה, תותח אלקטרונים, אוסילוסקופ ויחידת eV.</li>
+      <li><b>12 · השדה המגנטי (בסיסי)</b> — כוח על מטען נע ועל מוליך נושא זרם. <span style="color:#A02B20;">ללא</span> חישוב השדה ממקורות (תיל/כריכה/סילונית).</li>
+      <li><b>13 · השראה אלקטרומגנטית (בסיסי)</b> — שטף מגנטי, חוק פאראדיי וכלל לנץ. <span style="color:#A02B20;">ללא</span> יישומים טכנולוגיים וללא משוואות מקסוול.</li>
+    </ul>
+  </div>
+  <div class="note-out">❌ לא נוסיף כלל (מחוץ למיקוד): קיבול וקבלים · חוקי קירכהוף · חיבור מקורות · חוק גאוס · משוואות מקסוול.</div>
+</section>
+
+<p class="foot">המסמך יתעדכן בכל נושא חדש שתשלח — באותו קובץ, באותו פורמט.</p>
+</div>
+
+<script>
+function num(id){var v=document.getElementById(id).value.trim(); return v===''?null:parseFloat(v);}
+function fmt(x){
+  if(!isFinite(x)) return '—';
+  var a=Math.abs(x);
+  if(a!==0 && (a>=1e5 || a<1e-3)) return x.toExponential(3);
+  return (Math.round(x*1e4)/1e4).toString();
+}
+function calcOhm(){
+  var V=num('ohm-V'),I=num('ohm-I'),R=num('ohm-R');var out=document.getElementById('ohm-out');
+  var filled=[V,I,R].filter(function(x){return x!==null;}).length;
+  if(filled!==2){out.textContent='מלא בדיוק שני שדות.';return;}
+  if(V===null){out.textContent='V = I · R = '+fmt(I*R)+' V';}
+  else if(I===null){out.textContent='I = V / R = '+fmt(V/R)+' A';}
+  else{out.textContent='R = V / I = '+fmt(V/I)+' Ω';}
+}
+function calcPow(){
+  var V=num('p-V'),I=num('p-I'),R=num('p-R');var out=document.getElementById('p-out');
+  if(V!==null&&I!==null){out.textContent='P = V · I = '+fmt(V*I)+' W';}
+  else if(I!==null&&R!==null){out.textContent='P = I² · R = '+fmt(I*I*R)+' W';}
+  else if(V!==null&&R!==null){out.textContent='P = V² / R = '+fmt(V*V/R)+' W';}
+  else{out.textContent='מלא זוג: (V,I) או (I,R) או (V,R).';}
+}
+function calcRho(){
+  var rho=num('r-rho'),L=num('r-L'),A=num('r-A');var out=document.getElementById('r-out');
+  if(rho===null||L===null||A===null){out.textContent='מלא את שלושת השדות.';return;}
+  if(A===0){out.textContent='שטח חתך לא יכול להיות אפס.';return;}
+  var R=rho*L/A;
+  out.textContent='R = ρ·ℓ/A = '+fmt(R)+' Ω    (R/ℓ = '+fmt(R/L)+' Ω/m)';
+}
+function calcEq(){
+  var raw=document.getElementById('eq-vals').value;
+  var mode=document.querySelector('input[name="eq-mode"]:checked').value;
+  var out=document.getElementById('eq-out');
+  var arr=raw.split(/[,\s]+/).map(parseFloat).filter(function(x){return isFinite(x)&&x>0;});
+  if(arr.length<1){out.textContent='הזן ערכי התנגדות חיוביים, מופרדים בפסיק.';return;}
+  if(mode==='series'){var s=arr.reduce(function(a,b){return a+b;},0);
+    out.textContent='בטור: R_T = '+arr.join(' + ')+' = '+fmt(s)+' Ω';}
+  else{var inv=arr.reduce(function(a,b){return a+1/b;},0);
+    out.textContent='במקביל: R_T = '+fmt(1/inv)+' Ω';}
+}
+function calcTerm(){
+  var e=num('tv-eps'),I=num('tv-I'),r=num('tv-r');var out=document.getElementById('tv-out');
+  if(e===null||I===null||r===null){out.textContent='מלא את שלושת השדות.';return;}
+  var V=e-I*r;var msg='V = ε − I·r = '+fmt(V)+' V';
+  if(r>0){msg+='    (זרם קצר ε/r = '+fmt(e/r)+' A)';}
+  out.textContent=msg;
+}
+</script>
+</body>
+</html>
